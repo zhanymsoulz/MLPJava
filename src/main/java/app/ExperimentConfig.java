@@ -1,4 +1,4 @@
-// src/main/java/app/ExperimentConfig.java
+
 package app;
 
 import mlp.activation.Activation;

@@ -1,7 +1,7 @@
 // src/main/java/util/Dataset.java
 package util;
 
-public final class Dataset {
+public class Dataset {
     public final int nOfInputs;
     public final int nOfOutputs;
     public final int nOfPatterns;

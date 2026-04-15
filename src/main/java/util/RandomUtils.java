@@ -3,7 +3,7 @@ package util;
 
 import java.util.Random;
 
-public final class RandomUtils {
+public class RandomUtils {
     private static final Random RNG = new Random(12345);
 
     private RandomUtils() {}

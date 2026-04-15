@@ -15,7 +15,7 @@ import mlp.loss.MSE;
 
 public class MultilayerPerceptron {
 
-    // Public hyperparameters (same as your C++)
+    // Public hyperparameters 
     public double eta = 0.1;  // learning rate
     public double mu  = 0.9;  // momentum
     private int deltaCoefficient = 1; // unused for now

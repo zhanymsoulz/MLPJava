@@ -1,10 +1,11 @@
 package app;
 
 import mlp.MultilayerPerceptron;
-import util.DataIO;
+import util.Data;
 import util.Dataset;
 import util.Datable;
 import util.Scaler;
+import util.SyntheticData;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -32,7 +33,10 @@ public class Main {
     }
 
     private static void run(String[] args) throws IOException {
-        Datable<Dataset> dataLoader = new DataIO();
+        Data data = new Data();
+        Datable<Dataset> dataLoader = data;
+        Datable<Dataset> syntheticDatasetLoader = new SyntheticData();
+        Scaler scaler = data;
 
         ExperimentConfig cfg = pickExperiment(args);
 
@@ -40,19 +44,21 @@ public class Main {
         System.out.println("Train file: " + cfg.trainPath);
         if (cfg.testPath != null) System.out.println("Test file:  " + cfg.testPath);
         System.out.println("Topology:   " + Arrays.toString(cfg.topology));
-        System.out.println("Act: hidden=" + cfg.hiddenActivation + ", output=" + cfg.outputActivation);
+        System.out.println("Act: hidden=" + cfg.getHiddenActivation() + ", output=" + cfg.getOutputActivation());
         System.out.println("eta=" + cfg.eta + " mu=" + cfg.mu + " epochs=" + cfg.epochs);
         System.out.println();
 
         Dataset train = dataLoader.readData(cfg.trainPath);
+        Dataset syntheticTrain = syntheticDatasetLoader.readData(cfg.trainPath);
         Dataset test = (cfg.testPath == null) ? train : dataLoader.readData(cfg.testPath);
+        syntheticDatasetLoader.printDataset(syntheticTrain, 10);
 
         if (cfg.scaleInputsToMinus1Plus1) {
-            double[] minIn = Scaler.minDatasetInputs(train);
-            double[] maxIn = Scaler.maxDatasetInputs(train);
-            Scaler.minMaxScalerDataSetInputs(train, -1.0, 1.0, minIn, maxIn);
+            double[] minIn = scaler.minDatasetInputs(train);
+            double[] maxIn = scaler.maxDatasetInputs(train);
+            scaler.minMaxScalerDataSetInputs(train, -1.0, 1.0, minIn, maxIn);
             if (test != train) {
-                Scaler.minMaxScalerDataSetInputs(test, -1.0, 1.0, minIn, maxIn);
+                scaler.minMaxScalerDataSetInputs(test, -1.0, 1.0, minIn, maxIn);
             }
         }
 
@@ -60,11 +66,11 @@ public class Main {
             if (train.nOfOutputs != 1) {
                 throw new IllegalArgumentException("Output scaling only supports 1 output (regression).");
             }
-            double minOut = Scaler.minDatasetOutputs(train);
-            double maxOut = Scaler.maxDatasetOutputs(train);
-            Scaler.minMaxScalerDataSetOutputs(train, -1.0, 1.0, minOut, maxOut);
+            double minOut = scaler.minDatasetOutputs(train);
+            double maxOut = scaler.maxDatasetOutputs(train);
+            scaler.minMaxScalerDataSetOutputs(train, -1.0, 1.0, minOut, maxOut);
             if (test != train) {
-                Scaler.minMaxScalerDataSetOutputs(test, -1.0, 1.0, minOut, maxOut);
+                scaler.minMaxScalerDataSetOutputs(test, -1.0, 1.0, minOut, maxOut);
             }
         }
 

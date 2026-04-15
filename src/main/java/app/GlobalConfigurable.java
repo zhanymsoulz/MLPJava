@@ -22,5 +22,10 @@ public abstract class GlobalConfigurable {
         this.hiddenActivation = hiddenActivation;
         this.outputActivation = outputActivation;
     }
-
+    public String getHiddenActivation() {
+        return hiddenActivation.getClass().getSimpleName();
+    }
+    public String getOutputActivation() {
+        return outputActivation.getClass().getSimpleName();
+    }
 }

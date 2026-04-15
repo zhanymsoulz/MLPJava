@@ -8,7 +8,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-public final class ExperimentConfigLoader {
+public class ExperimentConfigLoader {
     private ExperimentConfigLoader() {}
 
     public static ExperimentConfig load(String key) throws IOException {
