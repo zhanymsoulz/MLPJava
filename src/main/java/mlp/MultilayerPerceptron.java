@@ -183,15 +183,13 @@ public class MultilayerPerceptron {
                 Neuron neuron = cur.getNeurons()[j];
 
                 double sum = 0.0;
-                int count = (int) sum;
                 for (Neuron nextNeuron : next.getNeurons()) {
                     // nextNeuron.w[j] connects current neuron j -> next neuron
                     sum += nextNeuron.w[j] * nextNeuron.delta;
-                    count++;
                 }
 
                 double out = neuron.out;
-                neuron.delta = hiddenActivation.dfFromOut(out) * sum / count;
+                neuron.delta = hiddenActivation.dfFromOut(out) * sum;
             }
         }
     }

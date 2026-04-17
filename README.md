@@ -111,6 +111,7 @@ mkdir -p out
 javac -d out src/main/java/app/*.java \
            src/main/java/mlp/*.java \
            src/main/java/mlp/activation/*.java \
+           src/main/java/mlp/loss/*.java \
            src/main/java/util/*.java
 
 
